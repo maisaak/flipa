@@ -12,6 +12,8 @@
 [![WebView2](https://img.shields.io/badge/UI-WebView2-555555?style=flat-square)](#архитектура)
 [![License](https://img.shields.io/badge/license-MIT-000000?style=flat-square)](#лицензия)
 
+**[Скачать последний релиз →](https://github.com/maisaak/flipa/releases/latest)**
+
 </div>
 
 ---
