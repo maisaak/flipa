@@ -31,6 +31,8 @@
     return data;
   }
   function mockResponse(path) {
+    if (path === '/api/tools/status') return Promise.resolve({ ipatool: { found: true, version: '2.8.1' }, installer: { found: true, version: '1.0.0' }, usbmuxd: { found: true, version: '' }, binDir: 'C:\\Users\\demo\\AppData\\Roaming\\flipa\\bin', install: { state: 'idle', message: '', received: 0, total: 0 } });
+    if (path === '/api/tools/install') return Promise.resolve({ started: false });
     const url = new URL(path, location.href); const q = url.searchParams.get('q') || '';
     if (path === '/api/login') return Promise.resolve({ started: true, id: 'demo-login' });
     if (path === '/api/login-code') return Promise.resolve({ ok: true });
@@ -87,9 +89,27 @@
   async function installFile(file) { const row = libraryFiles.find(x => x.file === file); const app = deviceApps.find(x => x.bundleId === row?.bundle_id); const result = await post('/api/install', { file }); if (result.job) jobs.unshift(result.job); renderJobs(); openJobs(); toast(app ? 'Начато обновление' : 'Установка началась', row?.name || file); }
   function openJobs() { jobsOpen = true; $('#jobsDrawer').classList.add('open'); $('#jobsDrawer').setAttribute('aria-hidden', 'false'); $('#drawerBackdrop').classList.remove('hidden'); refreshJobs().catch(() => {}); }
   function closeJobs() { jobsOpen = false; $('#jobsDrawer').classList.remove('open'); $('#jobsDrawer').setAttribute('aria-hidden', 'true'); $('#drawerBackdrop').classList.add('hidden'); }
-  function openLogin() { $('#loginBackdrop').classList.remove('hidden'); $('#loginError').classList.add('hidden'); $('#loginForm').classList.remove('hidden'); $('#codeForm').classList.add('hidden'); $('#loginStepLabel').textContent = 'APPLE ID · ШАГ 1 ИЗ 2'; $('#loginTitle').textContent = 'Войти в Apple ID'; $('#loginCopy').textContent = 'Укажите учётную запись, в которой были приобретены приложения.'; $('#emailInput').focus(); }
+  function openLogin() { $('#loginBackdrop').classList.remove('hidden'); $('#loginError').classList.add('hidden'); $('#loginForm').classList.remove('hidden'); $('#codeForm').classList.add('hidden'); $('#loginStepLabel').textContent = 'APPLE ID · ШАГ 1 ИЗ 2'; $('#loginTitle').textContent = 'Войти в Apple ID'; $('#loginCopy').textContent = 'Укажите учётную запись, в которой были приобретены приложения.'; $('#emailInput').focus(); checkTools().catch(e => showLoginError(e.message)); }
   function codeStep() { $('#loginForm').classList.add('hidden'); $('#codeForm').classList.remove('hidden'); $('#loginStepLabel').textContent = 'APPLE ID · ШАГ 2 ИЗ 2'; $('#loginTitle').textContent = 'Введите код'; $('#loginCopy').textContent = 'Введите шестизначный код подтверждения Apple ID.'; $('#codeInput').focus(); loginStarted = Date.now(); clearInterval(loginTimer); loginTimer = setInterval(() => { $('#codeHint').textContent = `Ожидание кода · ${Math.floor((Date.now() - loginStarted) / 1000)} с`; }, 1000); }
   function showLoginError(message) { $('#loginError').textContent = message; $('#loginError').classList.remove('hidden'); }
+  let toolsTimer;
+  async function checkTools() {
+    clearTimeout(toolsTimer);
+    try {
+      const data = await api('/api/tools/status'), install = data.install;
+      const active = ['downloading', 'extracting'].includes(install.state);
+      $('#toolsMissing').classList.toggle('hidden', data.ipatool.found && !active);
+      $('#toolsInstall').disabled = active;
+      $('#toolsProgress').textContent = install.message + (install.state === 'downloading' && install.total > 0 ? ` · ${Math.min(100, Math.floor(install.received / install.total * 100))}%` : '');
+      if (install.state === 'done') { $('#toolsMissing').classList.add('hidden'); await refreshStatus(); }
+      else if (active) toolsTimer = setTimeout(checkTools, 1000);
+    } catch (e) { $('#toolsProgress').textContent = e.message; $('#toolsInstall').disabled = false; }
+  }
+  $('#toolsInstall').addEventListener('click', async () => {
+    $('#toolsInstall').disabled = true;
+    try { await post('/api/tools/install'); await checkTools(); }
+    catch (e) { $('#toolsProgress').textContent = e.message; $('#toolsInstall').disabled = false; }
+  });
   async function pollLogin(id) {
     clearInterval(loginTimer);
     const tick = async () => {

@@ -87,6 +87,7 @@ pub struct AppState {
     pub login: Mutex<Option<LoginSession>>,
     pub devices: Mutex<Option<(Instant, Vec<Device>)>>,
     pub tools: Mutex<Option<(Instant, ToolsStatus)>>,
+    pub tools_install: Mutex<crate::tools_install::ToolInstall>,
     pub quit: Mutex<Option<tokio::sync::oneshot::Sender<()>>>,
 }
 
@@ -108,6 +109,7 @@ impl AppState {
             login: Mutex::new(None),
             devices: Mutex::new(None),
             tools: Mutex::new(None),
+            tools_install: Mutex::new(crate::tools_install::ToolInstall::default()),
             quit: Mutex::new(Some(quit)),
         })
     }

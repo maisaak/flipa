@@ -25,6 +25,8 @@ pub fn router(state: Shared) -> Router {
         .route("/app.js", get(js))
         .route("/api/ping", get(ping))
         .route("/api/status", get(status))
+        .route("/api/tools/status", get(tools_status))
+        .route("/api/tools/install", post(tools_install))
         .route("/api/catalog", get(catalog))
         .route("/api/search", get(search))
         .route("/api/library", get(library))
@@ -149,6 +151,20 @@ fn quick_library(dir: &std::path::Path) -> (usize, u64) {
         }
     }
     (count, bytes)
+}
+
+async fn tools_status(State(state): State<Shared>) -> Json<Value> {
+    let tools = tools::tools_status(&state).await;
+    Json(json!({
+        "ipatool": tools.ipatool, "installer": tools.installer, "usbmuxd": tools.usbmuxd,
+        "binDir": state.config_dir.join("bin").to_string_lossy(),
+        "install": state.tools_install.lock().await.clone(),
+    }))
+}
+
+async fn tools_install(State(state): State<Shared>) -> Json<Value> {
+    let started = crate::tools_install::start(state.clone()).await.is_ok();
+    Json(json!({ "started": started, "install": state.tools_install.lock().await.clone() }))
 }
 
 async fn status(State(state): State<Shared>) -> Json<Value> {

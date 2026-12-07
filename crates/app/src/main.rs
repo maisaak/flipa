@@ -17,6 +17,7 @@ mod login;
 mod proc;
 mod state;
 mod tools;
+mod tools_install;
 mod ui;
 
 use std::time::Duration;
