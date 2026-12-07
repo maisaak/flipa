@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Flipa — восстановление приложений</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Основная навигация">
+      <a class="brand" href="#catalog" aria-label="Flipa — Каталог"><span class="brand-mark">F</span><span class="brand-name">Flipa<span class="brand-sub">ВОССТАНОВЛЕНИЕ IPA</span></span></a>
+      <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="nav">
+        <button class="nav-item active" data-screen="catalog"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="12" y="3" width="5" height="5" rx="1"/><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="12" y="12" width="5" height="5" rx="1"/></svg><span>Каталог</span></button>
+        <button class="nav-item" data-screen="search"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span>Поиск</span></button>
+        <button class="nav-item" data-screen="library"><svg viewBox="0 0 20 20"><path d="M4 4.5h12M4 8h12M4 11.5h8M4 15h8"/><path d="M2.5 2.5h15v15h-15z"/></svg><span>Библиотека</span><span class="nav-count" id="libraryCount">—</span></button>
+        <button class="nav-item" data-screen="device"><svg viewBox="0 0 20 20"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M8 15h4"/></svg><span>Устройство</span><i class="status-dot" id="navDeviceDot"></i></button>
+      </nav>
+      <div class="nav-label nav-label-bottom">ПРИЛОЖЕНИЕ</div>
+      <nav class="nav"><button class="nav-item" data-screen="settings"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/><path d="m16 11.5 1.2 1-.9 1.6-1.5-.4a6 6 0 0 1-1.4.8l-.3 1.5h-2l-.4-1.5a6 6 0 0 1-1.4-.8l-1.5.4-.9-1.6 1.2-1a6 6 0 0 1 0-1.6l-1.2-1 .9-1.6 1.5.4a6 6 0 0 1 1.4-.8l.4-1.5h2l.3 1.5a6 6 0 0 1 1.4.8l1.5-.4.9 1.6-1.2 1a6 6 0 0 1 0 1.6Z"/></svg><span>Настройки</span></button></nav>
+      <div class="sidebar-foot"><span class="connection-mark"></span><span id="sidebarConnection">Проверяем устройство</span><button class="icon-button" id="quitBtn" aria-label="Закрыть приложение" title="Закрыть"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="screen-heading"><div class="eyebrow">FLIPA <span class="demo-chip hidden" id="demoChip">ДЕМО</span></div><h1 id="screenTitle">Каталог</h1></div><div class="top-actions"><label class="top-search" id="headerSearch"><svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="quickSearch" placeholder="Найти приложение" aria-label="Найти приложение"><kbd>⌘ K</kbd></label><button class="account-button" id="accountBtn"><span class="apple-icon">●</span><span id="appleIdLabel">Войти в Apple ID</span><span class="chevron">⌄</span></button><span class="device-pill" id="devicePill"><i class="status-dot"></i><span>Нет устройства</span></span><button class="icon-button jobs-trigger" id="jobsToggle" aria-label="Задания"><svg viewBox="0 0 20 20"><path d="M4 5h12M4 10h12M4 15h8"/><circle cx="16" cy="15" r="2"/></svg><i class="jobs-indicator hidden" id="jobsIndicator"></i></button></div></header>
+      <section class="content" id="content" aria-live="polite"></section>
+    </main>
+  </div>
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div><aside class="jobs-drawer" id="jobsDrawer" aria-label="Задания" aria-hidden="true"><div class="drawer-head"><div><div class="eyebrow">АКТИВНОСТЬ</div><h2>Задания</h2></div><button class="icon-button" id="closeJobs" aria-label="Закрыть задания"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div class="jobs-list" id="jobsList"></div></aside>
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+  <div class="modal-backdrop hidden" id="downloadBackdrop"><section class="login-modal" id="downloadDialog" role="dialog" aria-modal="true" aria-labelledby="downloadTitle" tabindex="-1"><div class="modal-top"><span class="brand-mark small">F</span><button class="icon-button" id="closeDownload" type="button" aria-label="Закрыть">×</button></div><h2 id="downloadTitle">Скачать приложение</h2><form id="downloadForm"><label class="field-label" for="versionSelect">Версия</label><select class="text-input" id="versionSelect"><option value="">Последняя версия</option></select><p class="waiting-hint" id="versionNote"></p><p class="waiting-hint" id="versionMeta"></p><label class="toggle-row"><span>Установить на iPhone после скачивания</span><input id="installToggle" type="checkbox"></label><select class="text-input" id="deviceSelect" aria-label="Устройство"></select><p class="waiting-hint" id="installHint"></p><div class="modal-actions"><button class="secondary-button" id="cancelDownload" type="button">Отмена</button><button class="primary-button" id="downloadSubmit" type="submit">Скачать</button></div></form></section></div>
+  <div class="modal-backdrop hidden" id="loginBackdrop"><section class="login-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-top"><span class="brand-mark small">F</span><button class="icon-button" id="closeLogin" aria-label="Закрыть"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div class="eyebrow" id="loginStepLabel">APPLE ID · ШАГ 1 ИЗ 2</div><h2 id="loginTitle">Войти в Apple ID</h2><p class="modal-copy" id="loginCopy">Укажите учётную запись, в которой были приобретены приложения.</p><form id="loginForm"><label class="field-label" for="emailInput">Apple ID</label><input class="text-input" id="emailInput" type="email" autocomplete="username" placeholder="name@example.com" required><label class="field-label" for="passwordInput">Пароль</label><input class="text-input" id="passwordInput" type="password" autocomplete="current-password" required><button class="primary-button wide" type="submit" id="loginSubmit">Продолжить <span>→</span></button></form><form class="hidden" id="codeForm"><label class="field-label" for="codeInput">Код подтверждения</label><input class="text-input code-input" id="codeInput" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"><p class="waiting-hint" id="codeHint">Ожидание кода · 0 с</p><button class="primary-button wide" type="submit">Подтвердить <span>→</span></button></form><p class="modal-error hidden" id="loginError"></p><p class="privacy-note">Пароль передаётся только службе Apple и не сохраняется.</p></section></div>
+  <script src="app.js"></script>
+</body>
+</html>

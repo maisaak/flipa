@@ -1,0 +1,24 @@
+[package]
+name = "flipa-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Flipa — local server and desktop shell"
+
+[[bin]]
+name = "flipa"
+path = "src/main.rs"
+
+[dependencies]
+flipa-core = { path = "../core" }
+axum = { version = "0.8", features = ["json", "query"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "fs", "sync", "time", "io-util", "net"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rand = "0.8"
+regex = "1"
+# Native desktop window with the embedded UI (WebView2 on Windows).
+wry = "0.47"
+tao = "0.30"
